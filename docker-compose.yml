@@ -1,0 +1,13 @@
+# If host port 6379 is already taken (local Redis, another container), this maps Valkey to 6380 on your machine.
+# Run Node with: REDIS_URL=redis://127.0.0.1:6380 npm run dev
+services:
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports:
+      - '6380:6379'
+    command: ['valkey-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 2s
+      timeout: 2s
+      retries: 10
